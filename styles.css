@@ -35,6 +35,10 @@ body {
   overflow-x: hidden;
   color: var(--text);
   background-color: #060608;
+  background-image: url('assets/images/uniform-bg.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
   font-family: var(--sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
