@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="description" content="Interaktywny odczyt raportu o nocnej sprzedaży alkoholu w Krośnie.">
+  <title>KROSNO // Terminal konsultacji społecznych</title>
+  <link rel="preload" href="assets/images/hero-krosno.png" as="image" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#start" aria-label="Krosno BIS, początek strony">
+        <span class="logo-dot" aria-hidden="true"></span>
+        KROSNO<span>::</span>BIS<small>/konsultacje</small>
+      </a>
+      <nav class="topnav" aria-label="Główne sekcje">
+        <a href="#wnioski">Wnioski</a>
+        <a href="#dzielnice">Dzielnice</a>
+        <a href="#przedsiebiorcy">Przedsiębiorcy</a>
+        <a href="#wiek">Wiek</a>
+        <a href="#dane">Instytucje</a>
+        <a href="#analiza">Analiza</a>
+      </nav>
+      <div class="clock" id="clock" aria-label="Aktualny czas">--:--:--</div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="start">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <div class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            Badanie zakończone
+            <span>XI 2025 - III 2026</span>
+          </div>
+          <p class="eyebrow">Interaktywny odczyt raportu</p>
+          <h1>Nocna sprzedaż alkoholu <span>w Krośnie</span></h1>
+          <p class="hero-lead">
+            Co powiedzieli mieszkańcy, przedsiębiorcy, rady dzielnic i instytucje publiczne
+            o możliwym ograniczeniu sprzedaży „na wynos” w godzinach 22:00-6:00?
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#wnioski">Zobacz wynik w 60 sekund</a>
+            <a class="button ghost" href="#metodologia">Jak czytać te dane</a>
+          </div>
+          <p class="hero-caption">Wynik konsultacji opisuje opinie uczestników. Nie jest referendum ani reprezentatywnym sondażem.</p>
+        </div>
+
+        <div class="hero-sidebar">
+          <aside class="hero-verdict" aria-label="Główny wynik badania">
+            <div class="verdict-label">Głos mieszkańców</div>
+            <div class="verdict-value">55,1%</div>
+            <div class="verdict-title">za ograniczeniem</div>
+            <div class="verdict-bar" aria-label="55,1 procent za, 44,9 procent przeciw">
+              <span style="width:55.1%"></span>
+            </div>
+            <div class="verdict-split"><b>1 049 za</b><span>856 przeciw</span></div>
+            <div class="verdict-note">1905 ważnych ankiet · frekwencja 5,1%</div>
+          </aside>
+          
+          <div class="panel system-terminal-panel" aria-hidden="true">
+            <div class="terminal-header">
+              <span class="terminal-dot"></span> CONSOLE // SECURE_LINK
+            </div>
+            <div class="terminal-logs" id="terminalLogs">
+              <div class="log-line">▸ Console initialized...</div>
+              <div class="log-line">▸ Dataset: XI.2025 - III.2026</div>
+              <div class="log-line">▸ Verified records: 1905</div>
+              <div class="log-line">▸ Correlation matrices: Active</div>
+              <div class="log-line blinking-text">▸ Listening for node queries...<span class="cursor-blink">_</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="kpi-grid" aria-label="Najważniejsze liczby">
+        <article class="kpi interactive-card" data-modal="kpi-01" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 1: Ważne ankiety mieszkańców. Kliknij, aby zobaczyć szczegóły.">
+          <span class="kpi-index">01</span>
+          <p>Ważne ankiety mieszkańców</p>
+          <strong>1 905</strong>
+          <small>z 1951 złożonych formularzy</small>
+        </article>
+        <article class="kpi interactive-card" data-modal="kpi-02" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 2: Poparcie ograniczenia. Kliknij, aby zobaczyć szczegóły.">
+          <span class="kpi-index">02</span>
+          <p>Poparcie ograniczenia</p>
+          <strong class="accent">55,1%</strong>
+          <small>44,9% uczestników było przeciw</small>
+        </article>
+        <article class="kpi interactive-card" data-modal="kpi-03" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 3: Rady dzielnic i osiedli. Kliknij, aby zobaczyć szczegóły.">
+          <span class="kpi-index">03</span>
+          <p>Rady dzielnic i osiedli</p>
+          <strong>5 : 7</strong>
+          <small>za : przeciw proponowanej regulacji</small>
+        </article>
+        <article class="kpi interactive-card" data-modal="kpi-04" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 4: Punkty objęte regulacją. Kliknij, aby zobaczyć szczegóły.">
+          <span class="kpi-index">04</span>
+          <p>Punkty objęte regulacją</p>
+          <strong>41</strong>
+          <small>35 sklepów i 6 stacji paliw</small>
+        </article>
+      </section>
+
+      <section id="wnioski" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Odczyt w 60 sekund</p>
+            <h2>Nie jeden werdykt, lecz trzy różne perspektywy</h2>
+          </div>
+          <p>Raport pokazuje umiarkowaną przewagę zwolenników, sprzeciw większości rad osiedli oraz niejednoznaczne dane instytucjonalne.</p>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card is-orange interactive-card" data-modal="summary-01" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Wniosek: Przewaga głosów za. Kliknij po szczegóły.">
+            <span class="summary-tag">Mieszkańcy</span>
+            <strong>+10,2 p.p.</strong>
+            <h3>Przewaga głosów „za”</h3>
+            <p>Różnica wyniosła 193 głosy. Poparcie rosło wyraźnie wraz z wiekiem uczestników.</p>
+          </article>
+          <article class="summary-card interactive-card" data-modal="summary-02" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Wniosek: Większość rad przeciw. Kliknij po szczegóły.">
+            <span class="summary-tag">Rady lokalne</span>
+            <strong>7 z 12</strong>
+            <h3>Większość rad była przeciw</h3>
+            <p>Stanowiska rad często rozmijały się z głosem mieszkańców tej samej jednostki.</p>
+          </article>
+          <article class="summary-card interactive-card" data-modal="summary-03" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Wniosek: Dane instytucji wymagają ostrożności. Kliknij po szczegóły.">
+            <span class="summary-tag">Instytucje</span>
+            <strong>Brak prostego związku</strong>
+            <h3>Dane wymagają ostrożności</h3>
+            <p>Statystyki nie wskazują, gdzie i kiedy kupiono alkohol ani czy zakup nastąpił w punkcie objętym zakazem.</p>
+          </article>
+        </div>
+
+        <div class="method-alert">
+          <div class="method-icon" aria-hidden="true">i</div>
+          <div>
+            <h3>Najważniejszy filtr interpretacyjny</h3>
+            <p>Udział w ankiecie był dobrowolny. Wynik opisuje osoby, które zdecydowały się odpowiedzieć, a nie statystycznie dobraną próbę wszystkich mieszkańców Krosna.</p>
+          </div>
+          <a href="#metodologia">Metodologia</a>
+        </div>
+      </section>
+
+      <section id="dzielnice" class="section">
+        <div class="feature feature-map">
+          <img src="assets/images/mapa-dzielnic.png" alt="Artystyczna, nocna mapa dwunastu dzielnic połączonych siecią ulic i punktów danych" loading="lazy">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <span class="section-number">01 / 04</span>
+            <p class="eyebrow">Dzielnice i osiedla</p>
+            <h2>Ten sam problem wygląda inaczej w każdej części miasta</h2>
+            <p>Porównaj poparcie, lokalną frekwencję, punkty sprzedaży, stanowisko rady oraz deklarowane zakłócanie spokoju.</p>
+          </div>
+        </div>
+
+        <div class="panel district-panel">
+          <div class="toolbar">
+            <label class="search-field">
+              <span>Znajdź dzielnicę</span>
+              <input id="districtSearch" type="search" placeholder="np. Śródmieście" autocomplete="off">
+            </label>
+            <div class="sort-control">
+              <span>Sortuj według</span>
+              <div class="segmented" id="sortSeg" role="group" aria-label="Sortowanie dzielnic">
+                <button type="button" data-sort="support" class="active">poparcia</button>
+                <button type="button" data-sort="noise">zakłóceń</button>
+                <button type="button" data-sort="turnout">frekwencji</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="district-layout">
+            <div>
+              <div class="district-legend" aria-hidden="true">
+                <span>Jednostka</span><span>Za / przeciw</span><span>Kontekst</span>
+              </div>
+              <div class="district-list" id="districtList"></div>
+              <p class="empty-state" id="districtEmpty" hidden>Brak jednostki pasującej do wyszukiwania.</p>
+            </div>
+            <aside class="readout" id="districtReadout" aria-live="polite">
+              <p class="readout-kicker">Wybierz jednostkę</p>
+              <h3>Pełny odczyt dzielnicy</h3>
+              <p>Kliknij kartę po lewej, aby zestawić głosy mieszkańców, opinię rady, liczbę punktów i doświadczenie zakłócania spokoju.</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Doświadczenie mieszkańców</p>
+                <h3>„Często” doświadczane zakłócanie spokoju</h3>
+              </div>
+              <span class="data-note">pytanie 4</span>
+            </div>
+            <div class="chart-box tall"><canvas id="noiseChart" role="img" aria-label="Wykres zakłócania spokoju według dzielnic"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Test zależności</p>
+                <h3>Punkty sprzedaży a poparcie zakazu</h3>
+              </div>
+              <span class="data-note">12 jednostek</span>
+            </div>
+            <div class="chart-box tall"><canvas id="scatterChart" role="img" aria-label="Wykres punktowy liczby punktów sprzedaży i poparcia zakazu"></canvas></div>
+            <div class="insight"><b>Wniosek:</b> sama liczba punktów czynnych po 22:00 nie wyjaśnia poziomu poparcia.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="przedsiebiorcy" class="section">
+        <div class="feature feature-right">
+          <img src="assets/images/przedsiebiorcy.png" alt="Właściciel niewielkiego sklepu opuszcza roletę po zakończeniu pracy" loading="lazy">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <span class="section-number">02 / 04</span>
+            <p class="eyebrow">Perspektywa gospodarcza</p>
+            <h2>Głos branży jest wyraźny, ale próba bardzo mała</h2>
+            <p>Na 41 zaproszonych punktów odpowiedziało 6. Pięć ankiet uznano za ważne; cztery były przeciw ograniczeniu.</p>
+          </div>
+        </div>
+
+        <div class="chart-grid business-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Pięć ważnych odpowiedzi</p>
+                <h3>Stanowisko i deklarowany wpływ na dochód</h3>
+              </div>
+              <span class="data-note warning">odpowiedziało 14,6%</span>
+            </div>
+            <div class="entrepreneur-grid" id="entrepreneurGrid"></div>
+          </article>
+          <article class="panel">
+            <div class="business-summary">
+              <div class="donut-wrap"><canvas id="entrepreneurChart" role="img" aria-label="Czterech przedsiębiorców przeciw, jeden za"></canvas></div>
+              <div>
+                <p class="eyebrow">Bilans odpowiedzi</p>
+                <strong>4 / 5 przeciw</strong>
+                <p>Trzy punkty zadeklarowały łącznie możliwość likwidacji 4 etatów.</p>
+              </div>
+            </div>
+            <blockquote>
+              „Lepszym rozwiązaniem byłoby zwiększenie kontroli i egzekwowanie prawa, a nie wprowadzanie całkowitego zakazu dla wszystkich przedsiębiorców.”
+              <cite>opinia przedsiębiorcy, pisownia skrócona</cite>
+            </blockquote>
+          </article>
+        </div>
+      </section>
+
+      <section id="wiek" class="section">
+        <div class="feature">
+          <img src="assets/images/mieszkancy.png" alt="Grupa dorosłych mieszkańców w różnym wieku ogląda prezentację danych" loading="lazy">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <span class="section-number">03 / 04</span>
+            <p class="eyebrow">Demografia opinii</p>
+            <h2>Wiek i płeć mocno różnicują odpowiedzi</h2>
+            <p>Średnia wieku zwolennika wyniosła 44 lata, a przeciwnika 35 lat. Kobiety częściej popierały ograniczenie niż mężczyźni.</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Grupy wiekowe</p>
+                <h3>Za i przeciw ograniczeniu</h3>
+              </div>
+              <span class="data-note">tabela 25</span>
+            </div>
+            <div class="chart-box tall"><canvas id="ageChart" role="img" aria-label="Poparcie ograniczenia według grup wiekowych"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Struktura uczestników</p>
+                <h3>Kto wypełnił ankietę</h3>
+              </div>
+              <span class="data-note">1899 odpowiedzi o wieku</span>
+            </div>
+            <div class="chart-box tall"><canvas id="agePopulationChart" role="img" aria-label="Liczba ankietowanych według wieku"></canvas></div>
+          </article>
+        </div>
+
+        <div class="panel sex-panel">
+          <div>
+            <p class="eyebrow">Podział według płci</p>
+            <h3>Dwie odmienne większości</h3>
+            <p>74% kobiet poparło ograniczenie. Wśród mężczyzn 59% było przeciw. Na pytanie o płeć odpowiedziały 1894 osoby.</p>
+          </div>
+          <div class="chart-box"><canvas id="sexChart" role="img" aria-label="Poparcie ograniczenia według płci"></canvas></div>
+        </div>
+      </section>
+
+      <section id="dane" class="section">
+        <div class="feature feature-right">
+          <img src="assets/images/dane-instytucji.png" alt="Analityczny stół z modelem miasta, raportami i wizualizacjami danych" loading="lazy">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <span class="section-number">04 / 04</span>
+            <p class="eyebrow">Dane instytucji publicznych</p>
+            <h2>Twarde liczby nie odpowiadają na każde pytanie</h2>
+            <p>Policja, szpital i pogotowie opisują zdarzenia, ale nie pozwalają przypisać ich do nocnego zakupu alkoholu w sklepie lub na stacji.</p>
+          </div>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="evidence-card interactive-card" data-modal="evidence-01" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Dane policji: Zakłócenia porządku. Kliknij po szczegóły.">
+            <span>Policja · 2024</span>
+            <strong>354 / 595</strong>
+            <h3>Zakłócenia porządku w godz. 22:00-6:00</h3>
+            <p>59,5% wszystkich zdarzeń tej kategorii, która obejmuje także zakłócanie spoczynku nocnego.</p>
+          </article>
+          <article class="evidence-card interactive-card" data-modal="evidence-02" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Dane policji: Spożywanie w nocy. Kliknij po szczegóły.">
+            <span>Policja · 2024</span>
+            <strong>62 / 369</strong>
+            <h3>Spożywanie w miejscu zabronionym nocą</h3>
+            <p>16,8% zdarzeń tej kategorii odnotowano w godzinach proponowanego ograniczenia.</p>
+          </article>
+          <article class="evidence-card interactive-card" data-modal="evidence-03" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Dane pogotowia: Upojenie alkoholowe. Kliknij po szczegóły.">
+            <span>Pogotowie · średnia</span>
+            <strong>~4 / rok</strong>
+            <h3>Nocne interwencje przy upojeniu</h3>
+            <p>Około 15% interwencji tego typu; większość przypadała poza godzinami 22:00-6:00.</p>
+          </article>
+          <article class="evidence-card interactive-card" data-modal="evidence-04" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Dane policyjne: Izba wytrzeźwień. Kliknij po szczegóły.">
+            <span>KMP · 2024</span>
+            <strong>256</strong>
+            <h3>Doprowadzeni do wytrzeźwienia</h3>
+            <p>Dane obejmują także interwencje domowe i nie mają wyodrębnionych godzin nocnych.</p>
+          </article>
+        </div>
+
+        <div class="context-panel">
+          <div>
+            <p class="eyebrow">Co da się powiedzieć</p>
+            <h3>Dworzec PKS był wskazywany jako punkt problemowy</h3>
+            <p>Zdarzenia w tym rejonie występowały jednak głównie w dzień i wczesnym wieczorem, poza godzinami proponowanego zakazu.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Czego dane nie dowodzą</p>
+            <h3>Brak informacji o miejscu i godzinie zakupu</h3>
+            <p>Nie można na ich podstawie stwierdzić, że nocne zdarzenie wynikało z zakupu „na wynos” dokonanego po 22:00.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="analiza" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Dla dociekliwych</p>
+            <h2>Interaktywna Piaskownica Danych</h2>
+          </div>
+          <p>Eksploruj korelacje, symuluj wagi demograficzne i porównuj dzielnice Krosna w oparciu o surowe dane z raportu.</p>
+        </div>
+
+        <!-- Symulator Wag Demograficznych -->
+        <div class="panel sandbox-panel">
+          <div class="sandbox-header">
+            <div class="sandbox-header-title">
+              <span class="sandbox-step">Narzędzie 01</span>
+              <h3>Symulator Wag Demograficznych</h3>
+            </div>
+            <div class="sandbox-presets">
+              <button class="button active" id="presetRaw" type="button">Dane surowe (ankiety)</button>
+              <button class="button" id="presetGus" type="button">Profil GUS (Krosno)</button>
+            </div>
+          </div>
+          <p class="pnote">Próba ankietowa zależy od aktywności użytkowników w internecie (przesunięcie w stronę młodszego wieku). Zmień suwaki wag poszczególnych grup demograficznych, by zobaczyć jak wpłynęłoby to na ogólny wynik konsultacji.</p>
+          
+          <div class="simulator-layout">
+            <div class="weight-sliders" id="weightSliders">
+              <!-- JS dynamic layout -->
+            </div>
+            <div class="simulator-result">
+              <span class="result-label">Obliczone poparcie w symulacji</span>
+              <strong id="simResultPercent">55,1%</strong>
+              <div class="sim-verdict-bar" aria-hidden="true">
+                <span id="simResultBar" style="width: 55.1%"></span>
+              </div>
+              <p id="simResultDetails">1049 za | 856 przeciw</p>
+              <div class="sim-note">
+                <strong>Wskazówka:</strong> Kliknij przycisk „Profil GUS (Krosno)”, aby automatycznie przypisać wagi proporcjonalne do rzeczywistej liczby mieszkańców w poszczególnych przedziałach wiekowych. Poparcie rośnie wówczas do ok. 63,3%!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <!-- Porównywarka Dzielnic -->
+          <article class="panel district-comparator-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Narzędzie 02</p>
+                <h3>Porównywarka Dzielnic</h3>
+              </div>
+            </div>
+            <p class="pnote">Zestaw dwie jednostki pomocnicze miasta Krosna, aby bezpośrednio porównać ich statystyki, stanowisko rady i zakłócenia spokoju.</p>
+            <div class="comparator-selectors">
+              <select id="compareA" class="custom-select" aria-label="Wybierz pierwszą dzielnicę"></select>
+              <span class="vs-badge">VS</span>
+              <select id="compareB" class="custom-select" aria-label="Wybierz drugą dzielnicę"></select>
+            </div>
+            <div class="comparator-results" id="compareResults">
+              <!-- JS dynamic layout -->
+            </div>
+          </article>
+
+          <!-- Tabela i Eksport danych -->
+          <article class="panel raw-data-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Narzędzie 03</p>
+                <h3>Eksplorator Danych</h3>
+              </div>
+              <div class="export-actions">
+                <button class="button small-btn" id="exportCsv" type="button">CSV</button>
+                <button class="button small-btn" id="exportJson" type="button">JSON</button>
+              </div>
+            </div>
+            <p class="pnote">Przeszukuj, sortuj i eksportuj surowe dane ze wszystkich 12 jednostek.</p>
+            <div class="table-search-box">
+              <input id="tableSearch" type="search" placeholder="Szukaj dzielnicy..." class="search-input" autocomplete="off">
+            </div>
+            <div class="table-wrap">
+              <table class="raw-data-table" id="rawDataTable">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="name">Jednostka <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="za">Za <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="pr">Przeciw <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="zaP">Poparcie <span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="noise">Zakłócenia <span class="sort-icon">⇅</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rawTableBody">
+                  <!-- JS dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="metodologia" class="section methodology">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Metodologia i źródła</p>
+            <h2>Jak czytać terminal odpowiedzialnie</h2>
+          </div>
+          <p>Wizualizacja skraca raport liczący 113 stron. Każdy skrót zachowuje najważniejsze ograniczenia opisane w materiale źródłowym.</p>
+        </div>
+        <div class="method-grid">
+          <details open>
+            <summary>Próba mieszkańców</summary>
+            <p>1951 złożonych ankiet, 1905 ważnych. Frekwencję 5,1% policzono względem mieszkańców od 15. roku życia. Udział był dobrowolny.</p>
+          </details>
+          <details>
+            <summary>Braki odpowiedzi</summary>
+            <p>Nie każde pytanie miało 1905 odpowiedzi: wiek podało 1899 osób, płeć 1894. Dlatego liczebności w wykresach demograficznych są niższe.</p>
+          </details>
+          <details>
+            <summary>Dane przedsiębiorców</summary>
+            <p>Na 41 zaproszonych punktów wpłynęło 6 ankiet, z czego 5 było ważnych. Wynik tej części nie opisuje całej branży.</p>
+          </details>
+          <details>
+            <summary>Dane instytucjonalne</summary>
+            <p>Statystyki zdarzeń nie identyfikują miejsca ani godziny zakupu alkoholu. Raport sam wskazuje ograniczenia takiego wnioskowania.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div>
+        <div class="logo footer-logo">KROSNO<span>::</span>BIS<small>/konsultacje</small></div>
+        <p>Interaktywna wizualizacja raportu „Alkohol - z ograniczeniem, czy bez?”, Biuro Innowacji Społecznych UM Krosna, kwiecień 2026.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Wersja interfejsu 2.0</span>
+        <span>Dane: XI 2025 - III 2026</span>
+        <a href="#start">Wróć na górę</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Wróć na górę">↑</button>
+
+  <!-- Tradycyjne centralne okno modalne -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-hidden="true" aria-modal="true" tabindex="-1">
+    <div class="modal-container">
+      <button class="modal-close" id="modalClose" aria-label="Zamknij okno">×</button>
+      <div class="modal-content" id="modalContent">
+        <!-- Zawartość generowana w locie przez JS -->
+      </div>
+    </div>
+  </div>
+</body>
+</html>
