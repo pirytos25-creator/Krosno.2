@@ -23,11 +23,46 @@ const ages = [
 ];
 
 const entrepreneurs = [
-  { id: "Punkt 01", stance: "za", hours: "6:00-22:00", impact: 1 },
-  { id: "Punkt 02", stance: "przeciw", hours: "6:00-23:00", impact: 5 },
-  { id: "Punkt 03", stance: "przeciw", hours: "8:00-24:00", impact: 5 },
-  { id: "Punkt 04", stance: "przeciw", hours: "17:00-2:00", impact: 3 },
-  { id: "Punkt 05", stance: "przeciw", hours: "24h · stacja", impact: 5 }
+  { 
+    id: "Punkt 01", 
+    stance: "za", 
+    hours: "6:00-22:00", 
+    impact: 1, 
+    layoffsCount: "-", 
+    comment: "Wnioskuje o ograniczenie sprzedaży w godzinach nocnych od 23:00 do 5:00. Uważa, że obecne godziny otwarcia są wystarczające i zmiana nie uderzy bezpośrednio w ich biznes, ale poprawi bezpieczeństwo." 
+  },
+  { 
+    id: "Punkt 02", 
+    stance: "przeciw", 
+    hours: "6:00-23:00", 
+    impact: 5, 
+    layoffsCount: "-", 
+    comment: "Zwraca uwagę, że znaczący udział w zyskach (około 20% obrotu nocnego) generuje sprzedaż alkoholu w ostatniej godzinie funkcjonowania. Wprowadzenie ograniczeń zmusi punkt do redukcji zatrudnienia lub skrócenia godzin pracy." 
+  },
+  { 
+    id: "Punkt 03", 
+    stance: "przeciw", 
+    hours: "8:00-24:00", 
+    impact: 5, 
+    layoffsCount: "2 (dwa sklepy)", 
+    comment: "Udział sprzedaży alkoholu w godzinach nocnych stanowi kluczową część biznesu (30-40%). Zakaz grozi koniecznością likwidacji punktu i zwolnieniem 2 pracowników. Krytykuje promocje wielopakowe (np. 12 piw w cenie 6) w dyskontach oraz politykę cenową sieci Żabka jako główne źródło problemów z alkoholem, a nie małe sklepy nocne." 
+  },
+  { 
+    id: "Punkt 04", 
+    stance: "przeciw", 
+    hours: "17:00-2:00", 
+    impact: 3, 
+    layoffsCount: "2 (cały personel)", 
+    comment: "Przedsiębiorca zadeklarował konieczność skrócenia godzin otwarcia placówki oraz redukcję zatrudnienia o 2 etaty (zwolnienie całego personelu zatrudnionego na nocną zmianę)." 
+  },
+  { 
+    id: "Punkt 05", 
+    stance: "przeciw", 
+    hours: "24h · stacja", 
+    impact: 5, 
+    layoffsCount: "redukcja godzin", 
+    comment: "W przypadku zakazu stacja paliw wyłączy sprzedaż alkoholu w godzinach 22:00-6:00. Spodziewa się spadku rentowności całego obiektu, co wymusi redukcję godzin pracy personelu lub zwolnienia. Zwraca uwagę, że na stacji nie dochodzi do zakłóceń porządku, a monitoring i obsługa zapewniają pełne bezpieczeństwo." 
+  }
 ];
 
 const colors = {
@@ -175,21 +210,44 @@ districtSearch.addEventListener("input", renderDistricts);
 renderDistricts();
 
 const entrepreneurGrid = document.querySelector("#entrepreneurGrid");
-entrepreneurs.forEach((item) => {
-  const card = document.createElement("article");
-  card.className = "entrepreneur-card";
-  const dots = [1, 2, 3, 4, 5].map((value) => `<i class="${value <= item.impact ? "on" : ""}"></i>`).join("");
-  card.innerHTML = `
-    <div class="entrepreneur-top">
-      <span>${item.id}</span>
-      <span class="stance ${item.stance === "za" ? "for" : "against"}">${item.stance.toUpperCase()}</span>
-    </div>
-    <div class="entrepreneur-hours"><small>Godziny otwarcia</small>${item.hours}</div>
-    <div class="impact-label"><span>Deklarowany spadek dochodu</span><span>${item.impact}/5</span></div>
-    <div class="impact-dots" aria-hidden="true">${dots}</div>
-  `;
-  entrepreneurGrid.appendChild(card);
-});
+if (entrepreneurGrid) {
+  entrepreneurs.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "entrepreneur-card interactive-tile";
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-expanded", "false");
+    card.setAttribute("aria-label", `${item.id}. Zobacz szczegóły wypowiedzi.`);
+    
+    const dots = [1, 2, 3, 4, 5].map((value) => `<i class="${value <= item.impact ? "on" : ""}"></i>`).join("");
+    card.innerHTML = `
+      <div class="entrepreneur-top">
+        <span>${item.id}</span>
+        <div class="badge-group">
+          <span class="stance ${item.stance === "za" ? "for" : "against"}">${item.stance.toUpperCase()}</span>
+          <span class="chevron-icon" aria-hidden="true">▼</span>
+        </div>
+      </div>
+      <div class="entrepreneur-hours"><small>Godziny otwarcia</small>${item.hours}</div>
+      <div class="impact-label"><span>Deklarowany spadek dochodu</span><span>${item.impact}/5</span></div>
+      <div class="impact-dots" aria-hidden="true">${dots}</div>
+      
+      <div class="collapsible-wrapper">
+        <div class="collapsible-content">
+          <div class="detail-divider" aria-hidden="true"></div>
+          <div class="entrepreneur-details">
+            <div class="detail-row">
+              <span>Redukcja etatów:</span>
+              <strong>${item.layoffsCount === "-" ? "Brak" : item.layoffsCount}</strong>
+            </div>
+            <p class="detail-comment">„${item.comment}”</p>
+          </div>
+        </div>
+      </div>
+    `;
+    entrepreneurGrid.appendChild(card);
+  });
+}
 
 function createCharts() {
   if (!window.Chart) {
@@ -1379,6 +1437,34 @@ function initTerminalLogs() {
   }, 4000);
 }
 
+// --- COLLAPSIBLE TILES MECHANISM ---
+function initCollapsibleTiles() {
+  const tiles = document.querySelectorAll(".interactive-tile");
+  
+  tiles.forEach((tile) => {
+    const toggleTile = () => {
+      const isExpanded = tile.classList.contains("expanded");
+      
+      if (isExpanded) {
+        tile.classList.remove("expanded");
+        tile.setAttribute("aria-expanded", "false");
+      } else {
+        tile.classList.add("expanded");
+        tile.setAttribute("aria-expanded", "true");
+      }
+    };
+
+    tile.addEventListener("click", toggleTile);
+
+    tile.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleTile();
+      }
+    });
+  });
+}
+
 // Initialize all custom additions when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
   initInteractiveEffects();
@@ -1387,4 +1473,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initDistrictComparator();
   initDataExplorer();
   initTerminalLogs();
+  initCollapsibleTiles();
 });

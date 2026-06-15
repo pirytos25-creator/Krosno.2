@@ -2712,3 +2712,114 @@ footer {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   COLLAPSIBLE INTERACTIVE TILES (PRZEDSIĘBIORCY & DORADCY)
+   ========================================================================== */
+.interactive-tile {
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  outline: none;
+}
+
+.interactive-tile:focus-visible {
+  border-color: var(--accent, var(--orange)) !important;
+  box-shadow: 0 0 0 3px rgba(var(--modal-color-rgb, 255, 106, 0), 0.35) !important;
+}
+
+/* Badge group & Chevrons */
+.badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chevron-icon {
+  font-size: 8px;
+  color: var(--muted-2);
+  transition: transform 0.25s ease, color 0.22s ease;
+}
+
+.interactive-tile:hover .chevron-icon {
+  color: var(--accent, var(--orange));
+}
+
+.interactive-tile.expanded .chevron-icon {
+  transform: rotate(180deg);
+  color: var(--accent, var(--orange));
+}
+
+/* CSS Grid Template Rows Collapsible Wrapper */
+.collapsible-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.interactive-tile.expanded .collapsible-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.collapsible-content {
+  min-height: 0;
+}
+
+.detail-divider {
+  height: 1px;
+  border-top: 1px dashed var(--line);
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+/* Advisory card expanded styling */
+.advisory-card.expanded {
+  background: rgba(255, 0, 127, 0.04);
+  border-color: rgba(255, 0, 127, 0.25);
+}
+
+.advisory-card .detail-text {
+  font-size: 11px;
+  color: var(--magenta-light);
+  line-height: 1.45;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Entrepreneur card expanded styling */
+.entrepreneur-card.interactive-tile {
+  --accent: var(--orange);
+}
+
+.entrepreneur-card.expanded {
+  background: rgba(255, 106, 0, 0.04);
+  border-color: rgba(255, 106, 0, 0.25);
+}
+
+.entrepreneur-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entrepreneur-details .detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.entrepreneur-details .detail-row strong {
+  color: var(--orange-light);
+  font-weight: 700;
+}
+
+.entrepreneur-details .detail-comment {
+  margin: 0;
+  font-size: 11px;
+  color: var(--amber);
+  line-height: 1.45;
+  font-style: italic;
+}
