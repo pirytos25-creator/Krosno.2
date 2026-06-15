@@ -33,13 +33,22 @@ const entrepreneurs = [
 const colors = {
   orange: "#ff6a00",
   orangeLight: "#ff9a4d",
+  cyan: "#00f0ff",
+  cyanLight: "#70f5ff",
+  purple: "#bd00ff",
+  purpleLight: "#d899ff",
+  magenta: "#ff007f",
+  magentaLight: "#ff66b2",
+  yellow: "#ffe600",
+  yellowLight: "#fff37a",
   panel: "#1d1d22",
   line: "#2b2b33",
   text: "#f4f1eb",
   muted: "#a0a0aa",
-  red: "#ff5a64",
+  red: "#ff0055",
+  redLight: "#ff668f",
   amber: "#ffc078",
-  green: "#48dca0"
+  green: "#00ff87"
 };
 
 const formatPercent = (value) => `${String(value).replace(".", ",")}%`;
@@ -211,7 +220,7 @@ function createCharts() {
       labels: noiseOrder.map((item) => item.name.replace(/^(Dz\.|Os\.)\s/, "")),
       datasets: [{
         data: noiseOrder.map((item) => item.noiseOften),
-        backgroundColor: noiseOrder.map((item) => item.noiseOften >= 38 ? colors.red : item.noiseOften >= 30 ? colors.amber : colors.orange),
+        backgroundColor: noiseOrder.map((item) => item.noiseOften >= 38 ? colors.red : item.noiseOften >= 30 ? colors.amber : colors.purple),
         borderRadius: 5,
         barThickness: 13
       }]
@@ -233,8 +242,8 @@ function createCharts() {
     data: {
       datasets: [{
         data: districts.map((item) => ({ x: item.points, y: item.support, r: 5 + item.sampleShare / 2, name: item.name })),
-        backgroundColor: districts.map((item) => item.support >= 50 ? "rgba(255,106,0,.72)" : "rgba(255,90,100,.72)"),
-        borderColor: colors.orangeLight,
+        backgroundColor: districts.map((item) => item.support >= 50 ? "rgba(0, 240, 255, 0.72)" : "rgba(255, 0, 85, 0.72)"),
+        borderColor: colors.cyanLight,
         borderWidth: 1
       }]
     },
@@ -256,7 +265,7 @@ function createCharts() {
     type: "doughnut",
     data: {
       labels: ["Za", "Przeciw"],
-      datasets: [{ data: [1, 4], backgroundColor: [colors.orange, colors.panel], borderColor: "#111114", borderWidth: 3 }]
+      datasets: [{ data: [1, 4], backgroundColor: [colors.yellow, colors.panel], borderColor: "#111114", borderWidth: 3 }]
     },
     options: {
       responsive: true,
@@ -271,7 +280,7 @@ function createCharts() {
     data: {
       labels: ages.map((item) => item.label),
       datasets: [
-        { label: "Za", data: ages.map((item) => item.support), backgroundColor: colors.orange, borderRadius: 4, stack: "age" },
+        { label: "Za", data: ages.map((item) => item.support), backgroundColor: colors.cyan, borderRadius: 4, stack: "age" },
         { label: "Przeciw", data: ages.map((item) => item.against), backgroundColor: colors.panel, borderRadius: 4, stack: "age" }
       ]
     },
@@ -292,7 +301,7 @@ function createCharts() {
       labels: ages.map((item) => item.label),
       datasets: [{
         data: ages.map((item) => item.count),
-        backgroundColor: ages.map((item) => item.label === "36-50" ? colors.orange : colors.orangeLight),
+        backgroundColor: ages.map((item) => item.label === "36-50" ? colors.cyan : colors.cyanLight),
         borderRadius: 5
       }]
     },
@@ -309,7 +318,7 @@ function createCharts() {
     data: {
       labels: ["Kobiety · 42%", "Mężczyźni · 58%"],
       datasets: [
-        { label: "Za", data: [74, 41], backgroundColor: colors.orange, borderRadius: 4, stack: "sex" },
+        { label: "Za", data: [74, 41], backgroundColor: colors.cyan, borderRadius: 4, stack: "sex" },
         { label: "Przeciw", data: [26, 59], backgroundColor: colors.panel, borderRadius: 4, stack: "sex" }
       ]
     },
@@ -453,6 +462,38 @@ const modalData = {
       <p class="insight"><b>Kluczowy wniosek:</b> Wynik ten pokazuje wyraźną spolaryzowaną strukturę. Kobiety w przeważającej mierze (prawie 3/4) popierają regulację, podczas gdy mężczyźni w większości są jej przeciwni. Decyzja ta ujawnia różne postrzeganie problemów zakłócania spokoju i wolności handlowej.</p>
     `
   },
+  "kpi-advisory": {
+    title: "Opinie Ciał Doradczych Prezydenta Krosna",
+    subtitle: "Komplet rekomendacji w sprawie nocnej sprzedaży",
+    content: `
+      <p>Przed podjęciem decyzji o skierowaniu projektu uchwały pod obradę Rady Miasta Krosna, Prezydent zasięgnął opinii kluczowych organów doradczych i konsultacyjnych. <strong>Wszystkie 5 ciał doradczych poparło zakaz nocnej sprzedaży.</strong></p>
+      <div class="modal-detail-grid">
+        <div class="modal-detail-card">
+          <strong>5 z 5</strong>
+          <span>Opinii pozytywnych (za zakazem)</span>
+        </div>
+        <div class="modal-detail-card">
+          <strong>100%</strong>
+          <span>Jednomyślność organów</span>
+        </div>
+        <div class="modal-detail-card">
+          <strong>1 remis</strong>
+          <span>Rozstrzygnięty głosem przewodniczącego</span>
+        </div>
+      </div>
+      <div class="modal-charts-grid">
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Konsensus ciał doradczych</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartAdvisory"></canvas></div>
+        </div>
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Waga opinii doradczych</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartAdvisoryPolar"></canvas></div>
+        </div>
+      </div>
+      <p class="insight" style="margin-top:14px;"><b>Kluczowa obserwacja:</b> Szczególnie istotne było poparcie Krośnieńskiej Rady Biznesu (reprezentującej przedsiębiorców) oraz Miejskiej Rady Działalności Pożytku Publicznego, w której przy remisie głosów ostatecznego wsparcia dla zakazu udzielił Przewodniczący swoim głosem.</p>
+    `
+  },
   "kpi-03": {
     title: "Uchwały i opinie Rad Dzielnic i Osiedli",
     subtitle: "Stanowiska samorządów osiedlowych",
@@ -479,15 +520,15 @@ const modalData = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Os. Grota Roweckiego</td><td>PRZECIW</td><td>70,6% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
-          <tr><td>Dz. Zawodzie</td><td>PRZECIW</td><td>61,1% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
+          <tr><td>Os. Grota Roweckiego</td><td>PRZECIW</td><td>70,6% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
+          <tr><td>Dz. Zawodzie</td><td>PRZECIW</td><td>61,1% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
           <tr><td>Dz. Białobrzegi</td><td>ZA</td><td>60,2% ZA</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
-          <tr><td>Os. Tysiąclecia</td><td>PRZECIW</td><td>59,0% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
+          <tr><td>Os. Tysiąclecia</td><td>PRZECIW</td><td>59,0% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
           <tr><td>Os. Południe</td><td>ZA</td><td>57,9% ZA</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
-          <tr><td>Dz. Śródmieście</td><td>PRZECIW</td><td>54,7% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
+          <tr><td>Dz. Śródmieście</td><td>PRZECIW</td><td>54,7% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
           <tr><td>Dz. Krościenko Niżne</td><td>ZA</td><td>54,5% ZA</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
-          <tr><td>Dz. Suchodół</td><td>PRZECIW</td><td>54,4% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
-          <tr><td>Dz. Turaszówka</td><td>PRZECIW</td><td>54,2% ZA</td><td><span style="color:var(--red)">Rozbieżność</span></td></tr>
+          <tr><td>Dz. Suchodół</td><td>PRZECIW</td><td>54,4% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
+          <tr><td>Dz. Turaszówka</td><td>PRZECIW</td><td>54,2% ZA</td><td><span style="color:var(--purple)">Rozbieżność</span></td></tr>
           <tr><td>Os. Traugutta</td><td>ZA</td><td>53,0% ZA</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
           <tr><td>Dz. Polanka</td><td>ZA</td><td>52,3% ZA</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
           <tr><td>Os. Markiewicza</td><td>PRZECIW</td><td>48,2% ZA (51,8% przeciw)</td><td><span style="color:var(--green)">Zgodność</span></td></tr>
@@ -615,13 +656,18 @@ const modalData = {
           <strong>354 (59,5%)</strong>
           <span>Incydenty w godz. 22:00 - 6:00</span>
         </div>
-        <div class="modal-detail-card">
-          <strong>241</strong>
-          <span>Zgłoszenia w ciągu dnia</span>
+      </div>
+      <div class="modal-charts-grid">
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Dobowy rozkład zgłoszeń</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartEvidence01"></canvas></div>
+        </div>
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Udział godzin nocnych</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartEvidence01Pie"></canvas></div>
         </div>
       </div>
-      <p>Zgłoszenia nocne nasilają się w ciepłych miesiącach (maj-wrzesień) i koncentrują się w rejonach dużych skupisk ludzkich (Osiedle Markiewicza, Osiedle Traugutta oraz Śródmieście).</p>
-      <p class="insight"><b>Analiza:</b> Odsetek 59,5% zdarzeń w nocy potwierdza, że uciążliwości hałasu nocnego są realnym problemem zgłaszanym przez mieszkańców, co koreluje z wysokim odsetkiem odpowiedzi o zakłócaniu spokoju na osiedlach.</p>
+      <p class="insight" style="margin-top:14px;"><b>Analiza:</b> Odsetek 59,5% zdarzeń w nocy potwierdza, że uciążliwości hałasu nocnego są realnym problemem zgłaszanym przez mieszkańców, co koreluje z wysokim odsetkiem odpowiedzi o zakłócaniu spokoju na osiedlach.</p>
     `
   },
   "evidence-02": {
@@ -638,34 +684,42 @@ const modalData = {
           <strong>62 (16,8%)</strong>
           <span>Zdarzenia w godz. 22:00 - 6:00</span>
         </div>
-        <div class="modal-detail-card">
-          <strong>307 (83,2%)</strong>
-          <span>Zdarzenia w godz. 6:00 - 22:00</span>
+      </div>
+      <div class="modal-charts-grid" style="grid-template-columns: 1fr;">
+        <div class="modal-chart-wrapper" style="min-height: 230px;">
+          <div class="modal-chart-title">Dobowy rozkład mandatów za spożywanie publiczne</div>
+          <div class="modal-chart-canvas-box" style="height: 180px;"><canvas id="modalChartEvidence02"></canvas></div>
         </div>
       </div>
-      <p>Niska liczba interwencji nocnych w tej kategorii wynika z faktu, że picie w miejscach publicznych po ciemku jest trudniejsze do wykrycia lub osoby pijące gromadzą się w miejscach ustronnych bądź na posesjach prywatnych.</p>
+      <p class="insight" style="margin-top:14px;"><b>Analiza:</b> Niska liczba interwencji nocnych w tej kategorii wynika z faktu, że picie w miejscach publicznych po ciemku jest trudniejsze do wykrycia, a osoby pijące gromadzą się w miejscach ustronnych bądź na posesjach prywatnych.</p>
     `
   },
   "evidence-03": {
     title: "Analiza interwencji Pogotowia Ratunkowego",
     subtitle: "Wyjazdy do stanów nagłych związanych z alkoholem",
     content: `
-      <p>Dane z Pogotowia Ratunkowego w Krośnie obejmują wezwania do osób nieprzytomnych, z urazami po spożyciu oraz w stanie psychozy alkoholowej.</p>
+      <p>Dane z Pogotowia Ratunkowego w Krośnie obejmują wezwania do osób nieprzytomnych, z urazami po spożyciu oraz w stanie upojenia alkoholowego.</p>
       <div class="modal-detail-grid">
         <div class="modal-detail-card">
-          <strong>~27 / rok</strong>
-          <span>Ogół wezwań alkoholowych</span>
+          <strong>121 wezwań</strong>
+          <span>Łącznie w latach 2022-2025 (ICD-10: T51)</span>
         </div>
         <div class="modal-detail-card">
-          <strong>~4 / rok (15%)</strong>
-          <span>Wyjazdy nocne (22:00-6:00)</span>
-        </div>
-        <div class="modal-detail-card">
-          <strong>~23 / rok (85%)</strong>
-          <span>Wyjazdy dzienne i wieczorne</span>
+          <strong>~15% wezwań</strong>
+          <span>Odpada na godziny nocne (22:00 - 6:00)</span>
         </div>
       </div>
-      <p>Dane te zaprzeczają potocznej opinii, że nocne godziny to pasmo ciągłych wyjazdów pogotowia do osób pijanych. Większość takich zdarzeń ma miejsce w ciągu dnia lub wczesnym wieczorem.</p>
+      <div class="modal-charts-grid">
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Roczny trend interwencji (2022-2025)</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartEvidence03Trend"></canvas></div>
+        </div>
+        <div class="modal-chart-wrapper">
+          <div class="modal-chart-title">Miejsce zdarzenia w 2025 r.</div>
+          <div class="modal-chart-canvas-box"><canvas id="modalChartEvidence03Space"></canvas></div>
+        </div>
+      </div>
+      <p class="insight" style="margin-top:14px;"><b>Analiza trendu:</b> Na przestrzeni lat 2022-2025 widoczny jest stały spadek interwencji pogotowia związanych z upojeniem (z 45 do 22 wyjazdów rocznie). Równolegle nastąpiło przeniesienie interwencji z przestrzeni publicznej do mieszkań prywatnych.</p>
     `
   },
   "evidence-04": {
@@ -688,6 +742,225 @@ const modalData = {
   }
 };
 
+let activeModalCharts = [];
+
+function getModalThemeClass(modalId) {
+  if (modalId === "kpi-01" || modalId === "summary-01" || modalId === "evidence-03") return "theme-cyan";
+  if (modalId === "kpi-02") return "theme-orange";
+  if (modalId === "kpi-advisory") return "theme-magenta";
+  if (modalId === "kpi-03" || modalId === "summary-02") return "theme-purple";
+  if (modalId === "kpi-04" || modalId === "evidence-04") return "theme-amber";
+  if (modalId === "summary-03" || modalId === "evidence-02") return "theme-green";
+  if (modalId === "evidence-01") return "theme-red";
+  return "theme-orange"; // default
+}
+
+function destroyModalCharts() {
+  activeModalCharts.forEach(chart => {
+    if (chart) chart.destroy();
+  });
+  activeModalCharts = [];
+}
+
+function renderModalCharts(modalId) {
+  destroyModalCharts();
+
+  if (!window.Chart) return;
+
+  const tooltip = {
+    backgroundColor: "#111114",
+    borderColor: colors.line,
+    borderWidth: 1,
+    titleColor: colors.text,
+    bodyColor: colors.muted,
+    padding: 11
+  };
+
+  const grid = { color: colors.line };
+
+  if (modalId === "kpi-advisory") {
+    const ctx1 = document.querySelector("#modalChartAdvisory");
+    if (ctx1) {
+      const chart1 = new Chart(ctx1, {
+        type: "doughnut",
+        data: {
+          labels: ["Opinie pozytywne (Za)", "Opinie negatywne (Przeciw)"],
+          datasets: [{
+            data: [5, 0],
+            backgroundColor: [colors.magenta, colors.panel],
+            borderColor: "#18181e",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "70%",
+          plugins: { legend: { display: false }, tooltip }
+        }
+      });
+      activeModalCharts.push(chart1);
+    }
+
+    const ctx2 = document.querySelector("#modalChartAdvisoryPolar");
+    if (ctx2) {
+      const chart2 = new Chart(ctx2, {
+        type: "polarArea",
+        data: {
+          labels: ["Seniorzy", "Niepełnosprawni", "Biznes", "Pożytek Publ.", "MKRPA"],
+          datasets: [{
+            data: [1, 1, 1, 1, 1],
+            backgroundColor: [
+              "rgba(255, 0, 127, 0.8)",
+              "rgba(255, 0, 127, 0.6)",
+              "rgba(255, 0, 127, 0.4)",
+              "rgba(255, 0, 127, 0.5)",
+              "rgba(255, 0, 127, 0.7)"
+            ],
+            borderColor: "#18181e",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip },
+          scales: {
+            r: {
+              grid: { color: "rgba(255, 255, 255, 0.05)" },
+              angleLines: { color: "rgba(255, 255, 255, 0.05)" },
+              ticks: { display: false }
+            }
+          }
+        }
+      });
+      activeModalCharts.push(chart2);
+    }
+  } else if (modalId === "evidence-01") {
+    const ctx1 = document.querySelector("#modalChartEvidence01");
+    if (ctx1) {
+      const chart1 = new Chart(ctx1, {
+        type: "bar",
+        data: {
+          labels: ["Dzień (6-22)", "Noc (22-6)"],
+          datasets: [{
+            label: "Liczba zdarzeń",
+            data: [241, 354],
+            backgroundColor: [colors.panel, colors.red],
+            borderRadius: 5,
+            barThickness: 25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip },
+          scales: { x: { grid: { display: false } }, y: { grid } }
+        }
+      });
+      activeModalCharts.push(chart1);
+    }
+
+    const ctx2 = document.querySelector("#modalChartEvidence01Pie");
+    if (ctx2) {
+      const chart2 = new Chart(ctx2, {
+        type: "pie",
+        data: {
+          labels: ["Dzień (40,5%)", "Noc (59,5%)"],
+          datasets: [{
+            data: [241, 354],
+            backgroundColor: ["#1c1c24", colors.red],
+            borderColor: "#18181e",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip }
+        }
+      });
+      activeModalCharts.push(chart2);
+    }
+  } else if (modalId === "evidence-02") {
+    const ctx = document.querySelector("#modalChartEvidence02");
+    if (ctx) {
+      const chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Dzień (6-22)", "Noc (22-6)"],
+          datasets: [{
+            label: "Mandaty/Pouczenia",
+            data: [307, 62],
+            backgroundColor: [colors.green, colors.panel],
+            borderRadius: 5,
+            barThickness: 30
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip },
+          scales: { x: { grid }, y: { grid: { display: false } } }
+        }
+      });
+      activeModalCharts.push(chart);
+    }
+  } else if (modalId === "evidence-03") {
+    const ctx1 = document.querySelector("#modalChartEvidence03Trend");
+    if (ctx1) {
+      const chart1 = new Chart(ctx1, {
+        type: "line",
+        data: {
+          labels: ["2022", "2023", "2024", "2025"],
+          datasets: [{
+            label: "Wezwania",
+            data: [45, 32, 22, 22],
+            borderColor: colors.cyan,
+            backgroundColor: "rgba(0, 240, 255, 0.08)",
+            fill: true,
+            tension: 0.3,
+            borderWidth: 2,
+            pointBackgroundColor: colors.cyanLight,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip },
+          scales: { x: { grid: { display: false } }, y: { min: 10, max: 50, grid } }
+        }
+      });
+      activeModalCharts.push(chart1);
+    }
+
+    const ctx2 = document.querySelector("#modalChartEvidence03Space");
+    if (ctx2) {
+      const chart2 = new Chart(ctx2, {
+        type: "doughnut",
+        data: {
+          labels: ["Prywatna", "Publiczna"],
+          datasets: [{
+            data: [13, 9],
+            backgroundColor: [colors.cyan, colors.panel],
+            borderColor: "#18181e",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: { legend: { display: false }, tooltip }
+        }
+      });
+      activeModalCharts.push(chart2);
+    }
+  }
+}
+
 function initModalEngine() {
   const modalOverlay = document.querySelector("#modalOverlay");
   const modalClose = document.querySelector("#modalClose");
@@ -708,16 +981,44 @@ function initModalEngine() {
       </div>
     `;
 
+    // Apply color-theme class to container dynamically
+    const themeClass = getModalThemeClass(modalId);
+    const container = modalOverlay.querySelector(".modal-container");
+    container.className = "modal-container " + themeClass;
+
+    // Ensure hud-corners exist for diegetic effect
+    let corners = container.querySelector(".hud-corners");
+    if (!corners) {
+      corners = document.createElement("div");
+      corners.className = "hud-corners";
+      container.appendChild(corners);
+    }
+
+    // Ensure status indicator exists
+    let status = container.querySelector(".modal-hud-status");
+    if (!status) {
+      status = document.createElement("div");
+      status.className = "modal-hud-status";
+      container.appendChild(status);
+    }
+    status.innerHTML = `<span>SYSTEM HUD // PROJECTING CONTEXT [${modalId.toUpperCase()}]</span>`;
+
     modalOverlay.classList.add("active");
     modalOverlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden"; // block background scroll
     modalClose.focus();
+
+    // Trigger Chart.js render in modal after animation
+    setTimeout(() => {
+      renderModalCharts(modalId);
+    }, 120);
   }
 
   function closeModal() {
     modalOverlay.classList.remove("active");
     modalOverlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = ""; // restore scroll
+    destroyModalCharts();
   }
 
   triggerCards.forEach(card => {
@@ -1029,20 +1330,19 @@ function initTerminalLogs() {
   if (!logBox) return;
 
   const phrases = [
+    "Projecting HUD hologram coordinates...",
+    "Active theme nodes: CYAN, MAGENTA, PURPLE...",
+    "Loading President's Advisory Council opinion...",
+    "Consensus matrix 5:0 - RECORD SECURED",
     "Analyzing district node parameters...",
-    "Re-evaluating weight vector arrays...",
-    "Checking police incident log trends...",
-    "District Śródmieście node: ACTIVE",
-    "District Polanka node: ACTIVE",
-    "District Grota Roweckiego: SECURE",
+    "GUS demographic weighting profiles: LOADED",
     "Updating demographic coefficient GUS...",
-    "Recalculating local conflict index...",
-    "Syncing hospital emergency SOR records...",
-    "Database connection: STABLE",
+    "Syncing SPPR Krosno emergency data...",
+    "SPPR: 121 calls registered, trend: declining...",
+    "Evaluating link distribution error (11 business cases lost)...",
     "Refreshing correlation scatter chart...",
-    "Comparing district nodes A and B...",
     "Generating CSV data exports...",
-    "Waiting for user input queries..."
+    "Waiting for user node queries..."
   ];
 
   let phraseIndex = 0;

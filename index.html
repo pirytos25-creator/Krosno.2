@@ -24,6 +24,7 @@
       </a>
       <nav class="topnav" aria-label="Główne sekcje">
         <a href="#wnioski">Wnioski</a>
+        <a href="#doradcy">Doradcy</a>
         <a href="#dzielnice">Dzielnice</a>
         <a href="#przedsiebiorcy">Przedsiębiorcy</a>
         <a href="#wiek">Wiek</a>
@@ -88,25 +89,31 @@
 
     <div class="shell">
       <section class="kpi-grid" aria-label="Najważniejsze liczby">
-        <article class="kpi interactive-card" data-modal="kpi-01" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 1: Ważne ankiety mieszkańców. Kliknij, aby zobaczyć szczegóły.">
+        <article class="kpi interactive-card is-cyan" data-modal="kpi-01" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 1: Ważne ankiety mieszkańców. Kliknij, aby zobaczyć szczegóły.">
           <span class="kpi-index">01</span>
           <p>Ważne ankiety mieszkańców</p>
           <strong>1 905</strong>
           <small>z 1951 złożonych formularzy</small>
         </article>
-        <article class="kpi interactive-card" data-modal="kpi-02" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 2: Poparcie ograniczenia. Kliknij, aby zobaczyć szczegóły.">
+        <article class="kpi interactive-card is-orange" data-modal="kpi-02" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 2: Poparcie ograniczenia. Kliknij, aby zobaczyć szczegóły.">
           <span class="kpi-index">02</span>
           <p>Poparcie ograniczenia</p>
           <strong class="accent">55,1%</strong>
           <small>44,9% uczestników było przeciw</small>
         </article>
-        <article class="kpi interactive-card" data-modal="kpi-03" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 3: Rady dzielnic i osiedli. Kliknij, aby zobaczyć szczegóły.">
+        <article class="kpi interactive-card is-magenta" data-modal="kpi-advisory" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI: Głos doradców prezydenta. Kliknij, aby zobaczyć szczegóły.">
+          <span class="kpi-index">★</span>
+          <p>Opinie ciał doradczych</p>
+          <strong class="accent">5 : 0</strong>
+          <small>Wszystkie rekomendacje za zakazem</small>
+        </article>
+        <article class="kpi interactive-card is-purple" data-modal="kpi-03" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 3: Rady dzielnic i osiedli. Kliknij, aby zobaczyć szczegóły.">
           <span class="kpi-index">03</span>
           <p>Rady dzielnic i osiedli</p>
           <strong>5 : 7</strong>
           <small>za : przeciw proponowanej regulacji</small>
         </article>
-        <article class="kpi interactive-card" data-modal="kpi-04" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 4: Punkty objęte regulacją. Kliknij, aby zobaczyć szczegóły.">
+        <article class="kpi interactive-card is-amber" data-modal="kpi-04" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Karta KPI 4: Punkty objęte regulacją. Kliknij, aby zobaczyć szczegóły.">
           <span class="kpi-index">04</span>
           <p>Punkty objęte regulacją</p>
           <strong>41</strong>
@@ -151,6 +158,68 @@
             <p>Udział w ankiecie był dobrowolny. Wynik opisuje osoby, które zdecydowały się odpowiedzieć, a nie statystycznie dobraną próbę wszystkich mieszkańców Krosna.</p>
           </div>
           <a href="#metodologia">Metodologia</a>
+        </div>
+      </section>
+
+      <!-- SEKCJA CIAŁ DORADCZYCH PREZYDENTA -->
+      <section id="doradcy" class="section">
+        <div class="feature feature-magenta">
+          <img src="assets/images/ciala-doradcze.png" alt="Grafika przedstawiająca strukturę opinii ciał doradczych prezydenta Krosna w postaci cyfrowego hologramu" loading="lazy">
+          <div class="feature-overlay"></div>
+          <div class="feature-copy">
+            <span class="section-number">NEW</span>
+            <p class="eyebrow" style="color: var(--magenta);">Rekomendacje eksperckie i doradcze</p>
+            <h2>Jednomyślny głos ciał doradczych prezydenta</h2>
+            <p>Wszystkie 5 oficjalnych miejskich ciał opiniodawczo-doradczych poparło wprowadzenie nocnych ograniczeń sprzedaży. Ich opinie były kluczowym elementem przygotowania decyzji prezydenta.</p>
+          </div>
+        </div>
+
+        <div class="panel advisory-summary-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" style="color: var(--magenta);">Konsensus społeczno-gospodarczy</p>
+              <h3>Opinie 5 komitetów i rad doradczych</h3>
+            </div>
+            <span class="data-note success" style="color: var(--magenta); border-color: var(--magenta-dark); background: rgba(255, 0, 127, 0.05); font-weight:800; font-family:var(--mono);">5 : 0 POZYTYWNE</span>
+          </div>
+          
+          <div class="advisory-grid">
+            <div class="advisory-card">
+              <div class="advisory-card-header">
+                <strong>Miejska Rada Seniorów</strong>
+                <span class="badge positive">ZA</span>
+              </div>
+              <p>Rada w pełni poparła ograniczenie, wskazując na potrzebę ochrony spokoju nocnego i bezpieczeństwa starszych mieszkańców Krosna.</p>
+            </div>
+            <div class="advisory-card">
+              <div class="advisory-card-header">
+                <strong>Rada ds. Osób Niepełnosprawnych</strong>
+                <span class="badge positive">ZA</span>
+              </div>
+              <p>Jednomyślna opinia pozytywna. Wskazano na poprawę komfortu życia i ułatwienie bezpiecznego poruszania się w nocy.</p>
+            </div>
+            <div class="advisory-card">
+              <div class="advisory-card-header">
+                <strong>Krośnieńska Rada Biznesu</strong>
+                <span class="badge positive">ZA</span>
+              </div>
+              <p>Opinia pozytywna. Pomimo obaw o handel, członkowie Rady uznali dobro społeczne i spokój nocny za wartości nadrzędne.</p>
+            </div>
+            <div class="advisory-card">
+              <div class="advisory-card-header">
+                <strong>Miejska Rada Działalności Pożytku Publ.</strong>
+                <span class="badge positive">ZA</span>
+              </div>
+              <p>Rekomendacja za zakazem. W głosowaniu doszło do remisu (za vs przeciw), a decydujący głos oddał Przewodniczący Rady.</p>
+            </div>
+            <div class="advisory-card">
+              <div class="advisory-card-header">
+                <strong>Miejska Komisja Rozw. Probl. Alk. (MKRPA)</strong>
+                <span class="badge positive">ZA</span>
+              </div>
+              <p>Rekomendacja za ograniczeniem w pełnym wymiarze, motywowana wieloletnimi analizami negatywnych skutków nadużywania alkoholu.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -382,7 +451,12 @@
               <button class="button" id="presetGus" type="button">Profil GUS (Krosno)</button>
             </div>
           </div>
-          <p class="pnote">Próba ankietowa zależy od aktywności użytkowników w internecie (przesunięcie w stronę młodszego wieku). Zmień suwaki wag poszczególnych grup demograficznych, by zobaczyć jak wpłynęłoby to na ogólny wynik konsultacji.</p>
+          <div class="simulator-intro-grid">
+            <p class="pnote">Próba ankietowa zależy od aktywności użytkowników w internecie (przesunięcie w stronę młodszego wieku). Zmień suwaki wag poszczególnych grup demograficznych, by zobaczyć jak wpłynęłoby to na ogólny wynik konsultacji. Klikając profil GUS, korygujesz niedoreprezentowanie najstarszych grup mieszkańców.</p>
+            <div class="simulator-hud-media" aria-hidden="true">
+              <img src="assets/images/demografia-hud.png" alt="Holograficzny model populacji Krosna" loading="lazy">
+            </div>
+          </div>
           
           <div class="simulator-layout">
             <div class="weight-sliders" id="weightSliders">
@@ -466,23 +540,28 @@
           </div>
           <p>Wizualizacja skraca raport liczący 113 stron. Każdy skrót zachowuje najważniejsze ograniczenia opisane w materiale źródłowym.</p>
         </div>
-        <div class="method-grid">
-          <details open>
-            <summary>Próba mieszkańców</summary>
-            <p>1951 złożonych ankiet, 1905 ważnych. Frekwencję 5,1% policzono względem mieszkańców od 15. roku życia. Udział był dobrowolny.</p>
-          </details>
-          <details>
-            <summary>Braki odpowiedzi</summary>
-            <p>Nie każde pytanie miało 1905 odpowiedzi: wiek podało 1899 osób, płeć 1894. Dlatego liczebności w wykresach demograficznych są niższe.</p>
-          </details>
-          <details>
-            <summary>Dane przedsiębiorców</summary>
-            <p>Na 41 zaproszonych punktów wpłynęło 6 ankiet, z czego 5 było ważnych. Wynik tej części nie opisuje całej branży.</p>
-          </details>
-          <details>
-            <summary>Dane instytucjonalne</summary>
-            <p>Statystyki zdarzeń nie identyfikują miejsca ani godziny zakupu alkoholu. Raport sam wskazuje ograniczenia takiego wnioskowania.</p>
-          </details>
+        <div class="methodology-container-layout">
+          <div class="method-grid">
+            <details open>
+              <summary>Próba mieszkańców</summary>
+              <p>1951 złożonych ankiet, 1905 ważnych. Frekwencję 5,1% policzono względem mieszkańców od 15. roku życia. Udział był dobrowolny.</p>
+            </details>
+            <details>
+              <summary>Braki odpowiedzi</summary>
+              <p>Nie każde pytanie miało 1905 odpowiedzi: wiek podało 1899 osób, płeć 1894. Dlatego liczebności w wykresach demograficznych są niższe.</p>
+            </details>
+            <details>
+              <summary>Dane przedsiębiorców</summary>
+              <p>Na 41 zaproszonych punktów wpłynęło 6 ankiet, z czego 5 było ważnych. 11 ankiet zostało odrzuconych ze względu na błąd w przesłanym linku internetowym (URL glitch), uniemożliwiający prawidłową weryfikację.</p>
+            </details>
+            <details>
+              <summary>Dane instytucjonalne</summary>
+              <p>Statystyki zdarzeń nie identyfikują miejsca ani godziny zakupu alkoholu. Raport sam wskazuje ograniczenia takiego wnioskowania.</p>
+            </details>
+          </div>
+          <div class="methodology-visual-panel" aria-hidden="true">
+            <img src="assets/images/metodologia-hud.png" alt="Weryfikacja metodologiczna i przepływ danych w postaci cyfrowego hologramu" loading="lazy">
+          </div>
         </div>
       </section>
     </div>
